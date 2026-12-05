@@ -81,6 +81,11 @@ func (r *RawClient) GetObject(
 				APIError: apiError,
 			}
 		},
+		507: func(apiError *core.APIError) error {
+			return &Lattice.InsufficientStorageError{
+				APIError: apiError,
+			}
+		},
 	}
 	response := bytes.NewBuffer(nil)
 	raw, err := r.caller.Call(
@@ -129,6 +134,7 @@ func (r *RawClient) UploadObject(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	headers.Add("Content-Type", "application/octet-stream")
 	errorCodes := internal.ErrorCodes{
 		400: func(apiError *core.APIError) error {
 			return &Lattice.BadRequestError{

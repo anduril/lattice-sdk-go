@@ -1,5 +1,17 @@
 # Changelog
 
+## [v5.6.0] - 2026-12-05
+### Added
+- **`TaskCreation.SuppressDelivery`** — new optional field, with a `SetSuppressDelivery()` setter, that stores a task without delivering it, which is useful for reporting a task the assignee already holds.
+- **`RequestOptions.ToHeaderWithoutToken`** — new helper that builds request headers without the Bearer token.
+
+### Changed
+- **`NewClient`** — now panics if the `Server` option contains characters other than letters, digits, `-`, `.`, `_`, and `~`.
+- **OAuth token requests** — no longer include a Bearer token (static or OAuth-fetched) in the token endpoint request headers.
+- **`Objects.GetObject`** — HTTP 507 responses are now returned as `InsufficientStorageError`, and the godoc now explains how nodes pull objects and check their size.
+- **`Objects.UploadObject`** — now sends `Content-Type: application/octet-stream`, and the godoc now describes configurable node size limits from 1 GiB to 100 GiB and the HTTP 413 response.
+- **Header merging** — per-request headers with a single empty value now override client-level headers instead of being ignored.
+
 ## [v5.5.0] - 2026-11-09
 ### Added
 - **`CameraConfiguration`** — new type that reports a camera sensor's zoom state through an optional `ZoomPercentage` (0-100), with `GetZoomPercentage()` and `SetZoomPercentage()` accessors.
