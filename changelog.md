@@ -1,5 +1,15 @@
 # Changelog
 
+## [v5.6.0] - 2026-12-05
+### Added
+- **`TaskCreation.SuppressDelivery`** — new optional field, with a `SetSuppressDelivery()` setter, that tells the service to store the task with `STATUS_SENT` without delivering it; it requires an assignee and cannot be combined with `isExecutedElsewhere`.
+- **`RequestOptions.ToHeaderWithoutToken`** — new method that builds request headers without the Bearer token, including tokens fetched through OAuth.
+
+### Changed
+- **`NewClient`** — now panics if the `Server` option contains characters other than letters, digits, `-`, `.`, `_` and `~`.
+- **OAuth token requests** — no longer include the Bearer token in the `Authorization` header.
+- **`Objects.UploadObject`** — now sends a `Content-Type: application/octet-stream` header, and request header merging now applies single empty-string values instead of ignoring them.
+
 ## [v5.5.0] - 2026-11-09
 ### Added
 - **`CameraConfiguration`** — new type that reports a camera sensor's zoom state through an optional `ZoomPercentage` (0-100), with `GetZoomPercentage()` and `SetZoomPercentage()` accessors.
