@@ -1,5 +1,15 @@
 # Changelog
 
+## [v5.6.0] - 2026-12-08
+### Added
+- **`TaskCreation.SuppressDelivery`** — new optional field with a `SetSuppressDelivery()` setter; when set, the service stores the task with `STATUS_SENT` without delivering it, which is useful for reporting a task the assignee already holds.
+- **`RequestOptions.ToHeaderWithoutToken`** — new method that builds request headers without the Bearer token, including any token fetched through OAuth.
+
+### Changed
+- **`NewClient`** — now panics if the `Server` option contains characters other than letters, digits, `-`, `.`, `_`, or `~`.
+- **`Objects.GetObject`** and **`Objects.UploadObject`** — `GetObject` now returns `InsufficientStorageError` on HTTP 507, and `UploadObject` now sends `Content-Type: application/octet-stream`; the docs describe node object size limits of 1 GiB by default and up to 100 GiB.
+- **OAuth `GetToken`** — the token request no longer includes an existing Bearer token, and header merging now applies single-valued headers even when the value is empty.
+
 ## [v5.5.0] - 2026-11-09
 ### Added
 - **`CameraConfiguration`** — new type that reports a camera sensor's zoom state through an optional `ZoomPercentage` (0-100), with `GetZoomPercentage()` and `SetZoomPercentage()` accessors.
