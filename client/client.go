@@ -6,6 +6,7 @@ import (
 	context "context"
 	errors "errors"
 	fmt "fmt"
+	strings "strings"
 
 	Lattice "github.com/anduril/lattice-sdk-go/v5"
 	core "github.com/anduril/lattice-sdk-go/v5/core"
@@ -36,6 +37,11 @@ func NewClient(opts ...option.RequestOption) *Client {
 		server := options.Server
 		if server == "" {
 			server = "example.developer.anduril.com"
+		}
+		if strings.ContainsFunc(options.Server, func(r rune) bool {
+			return !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '-' || r == '.' || r == '_' || r == '~')
+		}) {
+			panic(fmt.Sprintf("invalid Server %q: it can only contain letters, digits, \"-\", \".\", \"_\" and \"~\"", options.Server))
 		}
 		switch options.BaseURL {
 		case "", Lattice.Environments.Default:

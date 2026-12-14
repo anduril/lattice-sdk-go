@@ -11676,6 +11676,7 @@ var (
 	mode5FieldMode5InterrogationResponse = big.NewInt(1 << 0)
 	mode5FieldMode5                      = big.NewInt(1 << 1)
 	mode5FieldMode5PlatformID            = big.NewInt(1 << 2)
+	mode5FieldMode5Nationality           = big.NewInt(1 << 3)
 )
 
 // Describes the Mode 5 transponder interrogation status and codes.
@@ -11686,6 +11687,11 @@ type Mode5 struct {
 	Mode5 *int `json:"mode5,omitempty" url:"mode5,omitempty"`
 	// The Mode 5 platform identification code.
 	Mode5PlatformID *int `json:"mode5PlatformId,omitempty" url:"mode5PlatformId,omitempty"`
+	// The nationality or alliance included in the Mode 5 interrogation response. This value combined with the Mode 5
+	//
+	//	Platform ID provides a unique ID for assets from the respective nation. Used in conjunction with the Mode 5
+	//	platform ID it provides IFF/SIF capabilities.
+	Mode5Nationality *Mode5Mode5Nationality `json:"mode5Nationality,omitempty" url:"mode5Nationality,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -11713,6 +11719,13 @@ func (m *Mode5) GetMode5PlatformID() *int {
 		return nil
 	}
 	return m.Mode5PlatformID
+}
+
+func (m *Mode5) GetMode5Nationality() *Mode5Mode5Nationality {
+	if m == nil {
+		return nil
+	}
+	return m.Mode5Nationality
 }
 
 func (m *Mode5) GetExtraProperties() map[string]interface{} {
@@ -11750,6 +11763,13 @@ func (m *Mode5) SetMode5(mode5 *int) {
 func (m *Mode5) SetMode5PlatformID(mode5PlatformID *int) {
 	m.Mode5PlatformID = mode5PlatformID
 	m.require(mode5FieldMode5PlatformID)
+}
+
+// SetMode5Nationality sets the Mode5Nationality field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *Mode5) SetMode5Nationality(mode5Nationality *Mode5Mode5Nationality) {
+	m.Mode5Nationality = mode5Nationality
+	m.require(mode5FieldMode5Nationality)
 }
 
 func (m *Mode5) UnmarshalJSON(data []byte) error {
@@ -11820,6 +11840,368 @@ func NewMode5Mode5InterrogationResponseFromString(s string) (Mode5Mode5Interroga
 }
 
 func (m Mode5Mode5InterrogationResponse) Ptr() *Mode5Mode5InterrogationResponse {
+	return &m
+}
+
+// The nationality or alliance included in the Mode 5 interrogation response. This value combined with the Mode 5
+//
+//	Platform ID provides a unique ID for assets from the respective nation. Used in conjunction with the Mode 5
+//	platform ID it provides IFF/SIF capabilities.
+type Mode5Mode5Nationality string
+
+const (
+	Mode5Mode5NationalityNationalityInvalid                              Mode5Mode5Nationality = "NATIONALITY_INVALID"
+	Mode5Mode5NationalityNationalityAlbania                              Mode5Mode5Nationality = "NATIONALITY_ALBANIA"
+	Mode5Mode5NationalityNationalityAlgeria                              Mode5Mode5Nationality = "NATIONALITY_ALGERIA"
+	Mode5Mode5NationalityNationalityArgentina                            Mode5Mode5Nationality = "NATIONALITY_ARGENTINA"
+	Mode5Mode5NationalityNationalityArmenia                              Mode5Mode5Nationality = "NATIONALITY_ARMENIA"
+	Mode5Mode5NationalityNationalityAustralia                            Mode5Mode5Nationality = "NATIONALITY_AUSTRALIA"
+	Mode5Mode5NationalityNationalityAustria                              Mode5Mode5Nationality = "NATIONALITY_AUSTRIA"
+	Mode5Mode5NationalityNationalityAzerbaijan                           Mode5Mode5Nationality = "NATIONALITY_AZERBAIJAN"
+	Mode5Mode5NationalityNationalityBelarus                              Mode5Mode5Nationality = "NATIONALITY_BELARUS"
+	Mode5Mode5NationalityNationalityBelgium                              Mode5Mode5Nationality = "NATIONALITY_BELGIUM"
+	Mode5Mode5NationalityNationalityBolivia                              Mode5Mode5Nationality = "NATIONALITY_BOLIVIA"
+	Mode5Mode5NationalityNationalityBosniaAndHerzegovina                 Mode5Mode5Nationality = "NATIONALITY_BOSNIA_AND_HERZEGOVINA"
+	Mode5Mode5NationalityNationalityBrazil                               Mode5Mode5Nationality = "NATIONALITY_BRAZIL"
+	Mode5Mode5NationalityNationalityBulgaria                             Mode5Mode5Nationality = "NATIONALITY_BULGARIA"
+	Mode5Mode5NationalityNationalityCambodia                             Mode5Mode5Nationality = "NATIONALITY_CAMBODIA"
+	Mode5Mode5NationalityNationalityCanada                               Mode5Mode5Nationality = "NATIONALITY_CANADA"
+	Mode5Mode5NationalityNationalityChile                                Mode5Mode5Nationality = "NATIONALITY_CHILE"
+	Mode5Mode5NationalityNationalityChina                                Mode5Mode5Nationality = "NATIONALITY_CHINA"
+	Mode5Mode5NationalityNationalityColombia                             Mode5Mode5Nationality = "NATIONALITY_COLOMBIA"
+	Mode5Mode5NationalityNationalityCroatia                              Mode5Mode5Nationality = "NATIONALITY_CROATIA"
+	Mode5Mode5NationalityNationalityCuba                                 Mode5Mode5Nationality = "NATIONALITY_CUBA"
+	Mode5Mode5NationalityNationalityCyprus                               Mode5Mode5Nationality = "NATIONALITY_CYPRUS"
+	Mode5Mode5NationalityNationalityCzechRepublic                        Mode5Mode5Nationality = "NATIONALITY_CZECH_REPUBLIC"
+	Mode5Mode5NationalityNationalityDemocraticPeoplesRepublicOfKorea     Mode5Mode5Nationality = "NATIONALITY_DEMOCRATIC_PEOPLES_REPUBLIC_OF_KOREA"
+	Mode5Mode5NationalityNationalityDenmark                              Mode5Mode5Nationality = "NATIONALITY_DENMARK"
+	Mode5Mode5NationalityNationalityDominicanRepublic                    Mode5Mode5Nationality = "NATIONALITY_DOMINICAN_REPUBLIC"
+	Mode5Mode5NationalityNationalityEcuador                              Mode5Mode5Nationality = "NATIONALITY_ECUADOR"
+	Mode5Mode5NationalityNationalityEgypt                                Mode5Mode5Nationality = "NATIONALITY_EGYPT"
+	Mode5Mode5NationalityNationalityEstonia                              Mode5Mode5Nationality = "NATIONALITY_ESTONIA"
+	Mode5Mode5NationalityNationalityEthiopia                             Mode5Mode5Nationality = "NATIONALITY_ETHIOPIA"
+	Mode5Mode5NationalityNationalityFinland                              Mode5Mode5Nationality = "NATIONALITY_FINLAND"
+	Mode5Mode5NationalityNationalityFrance                               Mode5Mode5Nationality = "NATIONALITY_FRANCE"
+	Mode5Mode5NationalityNationalityGeorgia                              Mode5Mode5Nationality = "NATIONALITY_GEORGIA"
+	Mode5Mode5NationalityNationalityGermany                              Mode5Mode5Nationality = "NATIONALITY_GERMANY"
+	Mode5Mode5NationalityNationalityGreece                               Mode5Mode5Nationality = "NATIONALITY_GREECE"
+	Mode5Mode5NationalityNationalityGuatemala                            Mode5Mode5Nationality = "NATIONALITY_GUATEMALA"
+	Mode5Mode5NationalityNationalityGuinea                               Mode5Mode5Nationality = "NATIONALITY_GUINEA"
+	Mode5Mode5NationalityNationalityHungary                              Mode5Mode5Nationality = "NATIONALITY_HUNGARY"
+	Mode5Mode5NationalityNationalityIceland                              Mode5Mode5Nationality = "NATIONALITY_ICELAND"
+	Mode5Mode5NationalityNationalityIndia                                Mode5Mode5Nationality = "NATIONALITY_INDIA"
+	Mode5Mode5NationalityNationalityIndonesia                            Mode5Mode5Nationality = "NATIONALITY_INDONESIA"
+	Mode5Mode5NationalityNationalityInternationalRedCross                Mode5Mode5Nationality = "NATIONALITY_INTERNATIONAL_RED_CROSS"
+	Mode5Mode5NationalityNationalityIraq                                 Mode5Mode5Nationality = "NATIONALITY_IRAQ"
+	Mode5Mode5NationalityNationalityIreland                              Mode5Mode5Nationality = "NATIONALITY_IRELAND"
+	Mode5Mode5NationalityNationalityIslamicRepublicOfIran                Mode5Mode5Nationality = "NATIONALITY_ISLAMIC_REPUBLIC_OF_IRAN"
+	Mode5Mode5NationalityNationalityIsrael                               Mode5Mode5Nationality = "NATIONALITY_ISRAEL"
+	Mode5Mode5NationalityNationalityItaly                                Mode5Mode5Nationality = "NATIONALITY_ITALY"
+	Mode5Mode5NationalityNationalityJamaica                              Mode5Mode5Nationality = "NATIONALITY_JAMAICA"
+	Mode5Mode5NationalityNationalityJapan                                Mode5Mode5Nationality = "NATIONALITY_JAPAN"
+	Mode5Mode5NationalityNationalityJordan                               Mode5Mode5Nationality = "NATIONALITY_JORDAN"
+	Mode5Mode5NationalityNationalityKazakhstan                           Mode5Mode5Nationality = "NATIONALITY_KAZAKHSTAN"
+	Mode5Mode5NationalityNationalityKuwait                               Mode5Mode5Nationality = "NATIONALITY_KUWAIT"
+	Mode5Mode5NationalityNationalityKyrghyzRepublic                      Mode5Mode5Nationality = "NATIONALITY_KYRGHYZ_REPUBLIC"
+	Mode5Mode5NationalityNationalityLaoPeoplesDemocraticRepublic         Mode5Mode5Nationality = "NATIONALITY_LAO_PEOPLES_DEMOCRATIC_REPUBLIC"
+	Mode5Mode5NationalityNationalityLatvia                               Mode5Mode5Nationality = "NATIONALITY_LATVIA"
+	Mode5Mode5NationalityNationalityLebanon                              Mode5Mode5Nationality = "NATIONALITY_LEBANON"
+	Mode5Mode5NationalityNationalityLiberia                              Mode5Mode5Nationality = "NATIONALITY_LIBERIA"
+	Mode5Mode5NationalityNationalityLithuania                            Mode5Mode5Nationality = "NATIONALITY_LITHUANIA"
+	Mode5Mode5NationalityNationalityLuxembourg                           Mode5Mode5Nationality = "NATIONALITY_LUXEMBOURG"
+	Mode5Mode5NationalityNationalityMadagascar                           Mode5Mode5Nationality = "NATIONALITY_MADAGASCAR"
+	Mode5Mode5NationalityNationalityMalaysia                             Mode5Mode5Nationality = "NATIONALITY_MALAYSIA"
+	Mode5Mode5NationalityNationalityMalta                                Mode5Mode5Nationality = "NATIONALITY_MALTA"
+	Mode5Mode5NationalityNationalityMexico                               Mode5Mode5Nationality = "NATIONALITY_MEXICO"
+	Mode5Mode5NationalityNationalityMoldova                              Mode5Mode5Nationality = "NATIONALITY_MOLDOVA"
+	Mode5Mode5NationalityNationalityMontenegro                           Mode5Mode5Nationality = "NATIONALITY_MONTENEGRO"
+	Mode5Mode5NationalityNationalityMorocco                              Mode5Mode5Nationality = "NATIONALITY_MOROCCO"
+	Mode5Mode5NationalityNationalityMyanmar                              Mode5Mode5Nationality = "NATIONALITY_MYANMAR"
+	Mode5Mode5NationalityNationalityNato                                 Mode5Mode5Nationality = "NATIONALITY_NATO"
+	Mode5Mode5NationalityNationalityNetherlands                          Mode5Mode5Nationality = "NATIONALITY_NETHERLANDS"
+	Mode5Mode5NationalityNationalityNewZealand                           Mode5Mode5Nationality = "NATIONALITY_NEW_ZEALAND"
+	Mode5Mode5NationalityNationalityNicaragua                            Mode5Mode5Nationality = "NATIONALITY_NICARAGUA"
+	Mode5Mode5NationalityNationalityNigeria                              Mode5Mode5Nationality = "NATIONALITY_NIGERIA"
+	Mode5Mode5NationalityNationalityNorway                               Mode5Mode5Nationality = "NATIONALITY_NORWAY"
+	Mode5Mode5NationalityNationalityPakistan                             Mode5Mode5Nationality = "NATIONALITY_PAKISTAN"
+	Mode5Mode5NationalityNationalityPanama                               Mode5Mode5Nationality = "NATIONALITY_PANAMA"
+	Mode5Mode5NationalityNationalityParaguay                             Mode5Mode5Nationality = "NATIONALITY_PARAGUAY"
+	Mode5Mode5NationalityNationalityPeru                                 Mode5Mode5Nationality = "NATIONALITY_PERU"
+	Mode5Mode5NationalityNationalityPhilippines                          Mode5Mode5Nationality = "NATIONALITY_PHILIPPINES"
+	Mode5Mode5NationalityNationalityPoland                               Mode5Mode5Nationality = "NATIONALITY_POLAND"
+	Mode5Mode5NationalityNationalityPortugal                             Mode5Mode5Nationality = "NATIONALITY_PORTUGAL"
+	Mode5Mode5NationalityNationalityRepublicOfKorea                      Mode5Mode5Nationality = "NATIONALITY_REPUBLIC_OF_KOREA"
+	Mode5Mode5NationalityNationalityRomania                              Mode5Mode5Nationality = "NATIONALITY_ROMANIA"
+	Mode5Mode5NationalityNationalityRussia                               Mode5Mode5Nationality = "NATIONALITY_RUSSIA"
+	Mode5Mode5NationalityNationalitySaudiArabia                          Mode5Mode5Nationality = "NATIONALITY_SAUDI_ARABIA"
+	Mode5Mode5NationalityNationalitySenegal                              Mode5Mode5Nationality = "NATIONALITY_SENEGAL"
+	Mode5Mode5NationalityNationalitySerbia                               Mode5Mode5Nationality = "NATIONALITY_SERBIA"
+	Mode5Mode5NationalityNationalitySingapore                            Mode5Mode5Nationality = "NATIONALITY_SINGAPORE"
+	Mode5Mode5NationalityNationalitySlovakia                             Mode5Mode5Nationality = "NATIONALITY_SLOVAKIA"
+	Mode5Mode5NationalityNationalitySlovenia                             Mode5Mode5Nationality = "NATIONALITY_SLOVENIA"
+	Mode5Mode5NationalityNationalitySouthAfrica                          Mode5Mode5Nationality = "NATIONALITY_SOUTH_AFRICA"
+	Mode5Mode5NationalityNationalitySpain                                Mode5Mode5Nationality = "NATIONALITY_SPAIN"
+	Mode5Mode5NationalityNationalitySudan                                Mode5Mode5Nationality = "NATIONALITY_SUDAN"
+	Mode5Mode5NationalityNationalitySweden                               Mode5Mode5Nationality = "NATIONALITY_SWEDEN"
+	Mode5Mode5NationalityNationalitySwitzerland                          Mode5Mode5Nationality = "NATIONALITY_SWITZERLAND"
+	Mode5Mode5NationalityNationalitySyrianArabRepublic                   Mode5Mode5Nationality = "NATIONALITY_SYRIAN_ARAB_REPUBLIC"
+	Mode5Mode5NationalityNationalityTaiwan                               Mode5Mode5Nationality = "NATIONALITY_TAIWAN"
+	Mode5Mode5NationalityNationalityTajikistan                           Mode5Mode5Nationality = "NATIONALITY_TAJIKISTAN"
+	Mode5Mode5NationalityNationalityThailand                             Mode5Mode5Nationality = "NATIONALITY_THAILAND"
+	Mode5Mode5NationalityNationalityTheFormerYugoslavRepublicOfMacedonia Mode5Mode5Nationality = "NATIONALITY_THE_FORMER_YUGOSLAV_REPUBLIC_OF_MACEDONIA"
+	Mode5Mode5NationalityNationalityTunisia                              Mode5Mode5Nationality = "NATIONALITY_TUNISIA"
+	Mode5Mode5NationalityNationalityTurkey                               Mode5Mode5Nationality = "NATIONALITY_TURKEY"
+	Mode5Mode5NationalityNationalityTurkmenistan                         Mode5Mode5Nationality = "NATIONALITY_TURKMENISTAN"
+	Mode5Mode5NationalityNationalityUganda                               Mode5Mode5Nationality = "NATIONALITY_UGANDA"
+	Mode5Mode5NationalityNationalityUkraine                              Mode5Mode5Nationality = "NATIONALITY_UKRAINE"
+	Mode5Mode5NationalityNationalityUnitedKingdom                        Mode5Mode5Nationality = "NATIONALITY_UNITED_KINGDOM"
+	Mode5Mode5NationalityNationalityUnitedNations                        Mode5Mode5Nationality = "NATIONALITY_UNITED_NATIONS"
+	Mode5Mode5NationalityNationalityUnitedRepublicOfTanzania             Mode5Mode5Nationality = "NATIONALITY_UNITED_REPUBLIC_OF_TANZANIA"
+	Mode5Mode5NationalityNationalityUnitedStatesOfAmerica                Mode5Mode5Nationality = "NATIONALITY_UNITED_STATES_OF_AMERICA"
+	Mode5Mode5NationalityNationalityUruguay                              Mode5Mode5Nationality = "NATIONALITY_URUGUAY"
+	Mode5Mode5NationalityNationalityUzbekistan                           Mode5Mode5Nationality = "NATIONALITY_UZBEKISTAN"
+	Mode5Mode5NationalityNationalityVenezuela                            Mode5Mode5Nationality = "NATIONALITY_VENEZUELA"
+	Mode5Mode5NationalityNationalityVietnam                              Mode5Mode5Nationality = "NATIONALITY_VIETNAM"
+	Mode5Mode5NationalityNationalityYemen                                Mode5Mode5Nationality = "NATIONALITY_YEMEN"
+	Mode5Mode5NationalityNationalityZimbabwe                             Mode5Mode5Nationality = "NATIONALITY_ZIMBABWE"
+)
+
+func NewMode5Mode5NationalityFromString(s string) (Mode5Mode5Nationality, error) {
+	switch s {
+	case "NATIONALITY_INVALID":
+		return Mode5Mode5NationalityNationalityInvalid, nil
+	case "NATIONALITY_ALBANIA":
+		return Mode5Mode5NationalityNationalityAlbania, nil
+	case "NATIONALITY_ALGERIA":
+		return Mode5Mode5NationalityNationalityAlgeria, nil
+	case "NATIONALITY_ARGENTINA":
+		return Mode5Mode5NationalityNationalityArgentina, nil
+	case "NATIONALITY_ARMENIA":
+		return Mode5Mode5NationalityNationalityArmenia, nil
+	case "NATIONALITY_AUSTRALIA":
+		return Mode5Mode5NationalityNationalityAustralia, nil
+	case "NATIONALITY_AUSTRIA":
+		return Mode5Mode5NationalityNationalityAustria, nil
+	case "NATIONALITY_AZERBAIJAN":
+		return Mode5Mode5NationalityNationalityAzerbaijan, nil
+	case "NATIONALITY_BELARUS":
+		return Mode5Mode5NationalityNationalityBelarus, nil
+	case "NATIONALITY_BELGIUM":
+		return Mode5Mode5NationalityNationalityBelgium, nil
+	case "NATIONALITY_BOLIVIA":
+		return Mode5Mode5NationalityNationalityBolivia, nil
+	case "NATIONALITY_BOSNIA_AND_HERZEGOVINA":
+		return Mode5Mode5NationalityNationalityBosniaAndHerzegovina, nil
+	case "NATIONALITY_BRAZIL":
+		return Mode5Mode5NationalityNationalityBrazil, nil
+	case "NATIONALITY_BULGARIA":
+		return Mode5Mode5NationalityNationalityBulgaria, nil
+	case "NATIONALITY_CAMBODIA":
+		return Mode5Mode5NationalityNationalityCambodia, nil
+	case "NATIONALITY_CANADA":
+		return Mode5Mode5NationalityNationalityCanada, nil
+	case "NATIONALITY_CHILE":
+		return Mode5Mode5NationalityNationalityChile, nil
+	case "NATIONALITY_CHINA":
+		return Mode5Mode5NationalityNationalityChina, nil
+	case "NATIONALITY_COLOMBIA":
+		return Mode5Mode5NationalityNationalityColombia, nil
+	case "NATIONALITY_CROATIA":
+		return Mode5Mode5NationalityNationalityCroatia, nil
+	case "NATIONALITY_CUBA":
+		return Mode5Mode5NationalityNationalityCuba, nil
+	case "NATIONALITY_CYPRUS":
+		return Mode5Mode5NationalityNationalityCyprus, nil
+	case "NATIONALITY_CZECH_REPUBLIC":
+		return Mode5Mode5NationalityNationalityCzechRepublic, nil
+	case "NATIONALITY_DEMOCRATIC_PEOPLES_REPUBLIC_OF_KOREA":
+		return Mode5Mode5NationalityNationalityDemocraticPeoplesRepublicOfKorea, nil
+	case "NATIONALITY_DENMARK":
+		return Mode5Mode5NationalityNationalityDenmark, nil
+	case "NATIONALITY_DOMINICAN_REPUBLIC":
+		return Mode5Mode5NationalityNationalityDominicanRepublic, nil
+	case "NATIONALITY_ECUADOR":
+		return Mode5Mode5NationalityNationalityEcuador, nil
+	case "NATIONALITY_EGYPT":
+		return Mode5Mode5NationalityNationalityEgypt, nil
+	case "NATIONALITY_ESTONIA":
+		return Mode5Mode5NationalityNationalityEstonia, nil
+	case "NATIONALITY_ETHIOPIA":
+		return Mode5Mode5NationalityNationalityEthiopia, nil
+	case "NATIONALITY_FINLAND":
+		return Mode5Mode5NationalityNationalityFinland, nil
+	case "NATIONALITY_FRANCE":
+		return Mode5Mode5NationalityNationalityFrance, nil
+	case "NATIONALITY_GEORGIA":
+		return Mode5Mode5NationalityNationalityGeorgia, nil
+	case "NATIONALITY_GERMANY":
+		return Mode5Mode5NationalityNationalityGermany, nil
+	case "NATIONALITY_GREECE":
+		return Mode5Mode5NationalityNationalityGreece, nil
+	case "NATIONALITY_GUATEMALA":
+		return Mode5Mode5NationalityNationalityGuatemala, nil
+	case "NATIONALITY_GUINEA":
+		return Mode5Mode5NationalityNationalityGuinea, nil
+	case "NATIONALITY_HUNGARY":
+		return Mode5Mode5NationalityNationalityHungary, nil
+	case "NATIONALITY_ICELAND":
+		return Mode5Mode5NationalityNationalityIceland, nil
+	case "NATIONALITY_INDIA":
+		return Mode5Mode5NationalityNationalityIndia, nil
+	case "NATIONALITY_INDONESIA":
+		return Mode5Mode5NationalityNationalityIndonesia, nil
+	case "NATIONALITY_INTERNATIONAL_RED_CROSS":
+		return Mode5Mode5NationalityNationalityInternationalRedCross, nil
+	case "NATIONALITY_IRAQ":
+		return Mode5Mode5NationalityNationalityIraq, nil
+	case "NATIONALITY_IRELAND":
+		return Mode5Mode5NationalityNationalityIreland, nil
+	case "NATIONALITY_ISLAMIC_REPUBLIC_OF_IRAN":
+		return Mode5Mode5NationalityNationalityIslamicRepublicOfIran, nil
+	case "NATIONALITY_ISRAEL":
+		return Mode5Mode5NationalityNationalityIsrael, nil
+	case "NATIONALITY_ITALY":
+		return Mode5Mode5NationalityNationalityItaly, nil
+	case "NATIONALITY_JAMAICA":
+		return Mode5Mode5NationalityNationalityJamaica, nil
+	case "NATIONALITY_JAPAN":
+		return Mode5Mode5NationalityNationalityJapan, nil
+	case "NATIONALITY_JORDAN":
+		return Mode5Mode5NationalityNationalityJordan, nil
+	case "NATIONALITY_KAZAKHSTAN":
+		return Mode5Mode5NationalityNationalityKazakhstan, nil
+	case "NATIONALITY_KUWAIT":
+		return Mode5Mode5NationalityNationalityKuwait, nil
+	case "NATIONALITY_KYRGHYZ_REPUBLIC":
+		return Mode5Mode5NationalityNationalityKyrghyzRepublic, nil
+	case "NATIONALITY_LAO_PEOPLES_DEMOCRATIC_REPUBLIC":
+		return Mode5Mode5NationalityNationalityLaoPeoplesDemocraticRepublic, nil
+	case "NATIONALITY_LATVIA":
+		return Mode5Mode5NationalityNationalityLatvia, nil
+	case "NATIONALITY_LEBANON":
+		return Mode5Mode5NationalityNationalityLebanon, nil
+	case "NATIONALITY_LIBERIA":
+		return Mode5Mode5NationalityNationalityLiberia, nil
+	case "NATIONALITY_LITHUANIA":
+		return Mode5Mode5NationalityNationalityLithuania, nil
+	case "NATIONALITY_LUXEMBOURG":
+		return Mode5Mode5NationalityNationalityLuxembourg, nil
+	case "NATIONALITY_MADAGASCAR":
+		return Mode5Mode5NationalityNationalityMadagascar, nil
+	case "NATIONALITY_MALAYSIA":
+		return Mode5Mode5NationalityNationalityMalaysia, nil
+	case "NATIONALITY_MALTA":
+		return Mode5Mode5NationalityNationalityMalta, nil
+	case "NATIONALITY_MEXICO":
+		return Mode5Mode5NationalityNationalityMexico, nil
+	case "NATIONALITY_MOLDOVA":
+		return Mode5Mode5NationalityNationalityMoldova, nil
+	case "NATIONALITY_MONTENEGRO":
+		return Mode5Mode5NationalityNationalityMontenegro, nil
+	case "NATIONALITY_MOROCCO":
+		return Mode5Mode5NationalityNationalityMorocco, nil
+	case "NATIONALITY_MYANMAR":
+		return Mode5Mode5NationalityNationalityMyanmar, nil
+	case "NATIONALITY_NATO":
+		return Mode5Mode5NationalityNationalityNato, nil
+	case "NATIONALITY_NETHERLANDS":
+		return Mode5Mode5NationalityNationalityNetherlands, nil
+	case "NATIONALITY_NEW_ZEALAND":
+		return Mode5Mode5NationalityNationalityNewZealand, nil
+	case "NATIONALITY_NICARAGUA":
+		return Mode5Mode5NationalityNationalityNicaragua, nil
+	case "NATIONALITY_NIGERIA":
+		return Mode5Mode5NationalityNationalityNigeria, nil
+	case "NATIONALITY_NORWAY":
+		return Mode5Mode5NationalityNationalityNorway, nil
+	case "NATIONALITY_PAKISTAN":
+		return Mode5Mode5NationalityNationalityPakistan, nil
+	case "NATIONALITY_PANAMA":
+		return Mode5Mode5NationalityNationalityPanama, nil
+	case "NATIONALITY_PARAGUAY":
+		return Mode5Mode5NationalityNationalityParaguay, nil
+	case "NATIONALITY_PERU":
+		return Mode5Mode5NationalityNationalityPeru, nil
+	case "NATIONALITY_PHILIPPINES":
+		return Mode5Mode5NationalityNationalityPhilippines, nil
+	case "NATIONALITY_POLAND":
+		return Mode5Mode5NationalityNationalityPoland, nil
+	case "NATIONALITY_PORTUGAL":
+		return Mode5Mode5NationalityNationalityPortugal, nil
+	case "NATIONALITY_REPUBLIC_OF_KOREA":
+		return Mode5Mode5NationalityNationalityRepublicOfKorea, nil
+	case "NATIONALITY_ROMANIA":
+		return Mode5Mode5NationalityNationalityRomania, nil
+	case "NATIONALITY_RUSSIA":
+		return Mode5Mode5NationalityNationalityRussia, nil
+	case "NATIONALITY_SAUDI_ARABIA":
+		return Mode5Mode5NationalityNationalitySaudiArabia, nil
+	case "NATIONALITY_SENEGAL":
+		return Mode5Mode5NationalityNationalitySenegal, nil
+	case "NATIONALITY_SERBIA":
+		return Mode5Mode5NationalityNationalitySerbia, nil
+	case "NATIONALITY_SINGAPORE":
+		return Mode5Mode5NationalityNationalitySingapore, nil
+	case "NATIONALITY_SLOVAKIA":
+		return Mode5Mode5NationalityNationalitySlovakia, nil
+	case "NATIONALITY_SLOVENIA":
+		return Mode5Mode5NationalityNationalitySlovenia, nil
+	case "NATIONALITY_SOUTH_AFRICA":
+		return Mode5Mode5NationalityNationalitySouthAfrica, nil
+	case "NATIONALITY_SPAIN":
+		return Mode5Mode5NationalityNationalitySpain, nil
+	case "NATIONALITY_SUDAN":
+		return Mode5Mode5NationalityNationalitySudan, nil
+	case "NATIONALITY_SWEDEN":
+		return Mode5Mode5NationalityNationalitySweden, nil
+	case "NATIONALITY_SWITZERLAND":
+		return Mode5Mode5NationalityNationalitySwitzerland, nil
+	case "NATIONALITY_SYRIAN_ARAB_REPUBLIC":
+		return Mode5Mode5NationalityNationalitySyrianArabRepublic, nil
+	case "NATIONALITY_TAIWAN":
+		return Mode5Mode5NationalityNationalityTaiwan, nil
+	case "NATIONALITY_TAJIKISTAN":
+		return Mode5Mode5NationalityNationalityTajikistan, nil
+	case "NATIONALITY_THAILAND":
+		return Mode5Mode5NationalityNationalityThailand, nil
+	case "NATIONALITY_THE_FORMER_YUGOSLAV_REPUBLIC_OF_MACEDONIA":
+		return Mode5Mode5NationalityNationalityTheFormerYugoslavRepublicOfMacedonia, nil
+	case "NATIONALITY_TUNISIA":
+		return Mode5Mode5NationalityNationalityTunisia, nil
+	case "NATIONALITY_TURKEY":
+		return Mode5Mode5NationalityNationalityTurkey, nil
+	case "NATIONALITY_TURKMENISTAN":
+		return Mode5Mode5NationalityNationalityTurkmenistan, nil
+	case "NATIONALITY_UGANDA":
+		return Mode5Mode5NationalityNationalityUganda, nil
+	case "NATIONALITY_UKRAINE":
+		return Mode5Mode5NationalityNationalityUkraine, nil
+	case "NATIONALITY_UNITED_KINGDOM":
+		return Mode5Mode5NationalityNationalityUnitedKingdom, nil
+	case "NATIONALITY_UNITED_NATIONS":
+		return Mode5Mode5NationalityNationalityUnitedNations, nil
+	case "NATIONALITY_UNITED_REPUBLIC_OF_TANZANIA":
+		return Mode5Mode5NationalityNationalityUnitedRepublicOfTanzania, nil
+	case "NATIONALITY_UNITED_STATES_OF_AMERICA":
+		return Mode5Mode5NationalityNationalityUnitedStatesOfAmerica, nil
+	case "NATIONALITY_URUGUAY":
+		return Mode5Mode5NationalityNationalityUruguay, nil
+	case "NATIONALITY_UZBEKISTAN":
+		return Mode5Mode5NationalityNationalityUzbekistan, nil
+	case "NATIONALITY_VENEZUELA":
+		return Mode5Mode5NationalityNationalityVenezuela, nil
+	case "NATIONALITY_VIETNAM":
+		return Mode5Mode5NationalityNationalityVietnam, nil
+	case "NATIONALITY_YEMEN":
+		return Mode5Mode5NationalityNationalityYemen, nil
+	case "NATIONALITY_ZIMBABWE":
+		return Mode5Mode5NationalityNationalityZimbabwe, nil
+	}
+	var t Mode5Mode5Nationality
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (m Mode5Mode5Nationality) Ptr() *Mode5Mode5Nationality {
 	return &m
 }
 
