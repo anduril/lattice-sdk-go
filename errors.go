@@ -103,7 +103,7 @@ func (c *ContentTooLargeError) GetBody() *object.Error {
 	return c.Body
 }
 
-// Insuccifient Storage
+// Insufficient storage
 type InsufficientStorageError struct {
 	*core.APIError
 	Body *object.Error

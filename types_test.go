@@ -19807,6 +19807,14 @@ func TestSettersMode5(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetMode5Nationality", func(t *testing.T) {
+		obj := &Mode5{}
+		var fernTestValueMode5Nationality *Mode5Mode5Nationality
+		obj.SetMode5Nationality(fernTestValueMode5Nationality)
+		assert.Equal(t, fernTestValueMode5Nationality, obj.Mode5Nationality)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersMode5(t *testing.T) {
@@ -19909,6 +19917,39 @@ func TestGettersMode5(t *testing.T) {
 		_ = obj.GetMode5PlatformID() // Should return zero value
 	})
 
+	t.Run("GetMode5Nationality", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Mode5{}
+		var expected *Mode5Mode5Nationality
+		obj.Mode5Nationality = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMode5Nationality(), "getter should return the property value")
+	})
+
+	t.Run("GetMode5Nationality_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Mode5{}
+		obj.Mode5Nationality = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMode5Nationality(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMode5Nationality_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Mode5
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMode5Nationality() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitMode5(t *testing.T) {
@@ -19982,6 +20023,37 @@ func TestSettersMarkExplicitMode5(t *testing.T) {
 
 		// Act
 		obj.SetMode5PlatformID(fernTestValueMode5PlatformID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMode5Nationality_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Mode5{}
+		var fernTestValueMode5Nationality *Mode5Mode5Nationality
+
+		// Act
+		obj.SetMode5Nationality(fernTestValueMode5Nationality)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -41374,6 +41446,819 @@ func TestEnumMode5Mode5InterrogationResponse(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewMode5Mode5InterrogationResponseFromString("INTERROGATION_RESPONSE_INVALID")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumMode5Mode5Nationality(t *testing.T) {
+	t.Run("NewFromString_NATIONALITY_INVALID", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_INVALID")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_INVALID"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ALBANIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ALBANIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ALBANIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ALGERIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ALGERIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ALGERIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ARGENTINA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ARGENTINA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ARGENTINA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ARMENIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ARMENIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ARMENIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_AUSTRALIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_AUSTRALIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_AUSTRALIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_AUSTRIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_AUSTRIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_AUSTRIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_AZERBAIJAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_AZERBAIJAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_AZERBAIJAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_BELARUS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_BELARUS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_BELARUS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_BELGIUM", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_BELGIUM")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_BELGIUM"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_BOLIVIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_BOLIVIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_BOLIVIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_BOSNIA_AND_HERZEGOVINA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_BOSNIA_AND_HERZEGOVINA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_BOSNIA_AND_HERZEGOVINA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_BRAZIL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_BRAZIL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_BRAZIL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_BULGARIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_BULGARIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_BULGARIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_CAMBODIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_CAMBODIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_CAMBODIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_CANADA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_CANADA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_CANADA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_CHILE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_CHILE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_CHILE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_CHINA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_CHINA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_CHINA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_COLOMBIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_COLOMBIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_COLOMBIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_CROATIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_CROATIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_CROATIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_CUBA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_CUBA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_CUBA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_CYPRUS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_CYPRUS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_CYPRUS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_CZECH_REPUBLIC", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_CZECH_REPUBLIC")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_CZECH_REPUBLIC"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_DEMOCRATIC_PEOPLES_REPUBLIC_OF_KOREA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_DEMOCRATIC_PEOPLES_REPUBLIC_OF_KOREA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_DEMOCRATIC_PEOPLES_REPUBLIC_OF_KOREA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_DENMARK", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_DENMARK")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_DENMARK"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_DOMINICAN_REPUBLIC", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_DOMINICAN_REPUBLIC")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_DOMINICAN_REPUBLIC"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ECUADOR", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ECUADOR")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ECUADOR"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_EGYPT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_EGYPT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_EGYPT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ESTONIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ESTONIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ESTONIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ETHIOPIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ETHIOPIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ETHIOPIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_FINLAND", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_FINLAND")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_FINLAND"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_FRANCE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_FRANCE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_FRANCE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_GEORGIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_GEORGIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_GEORGIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_GERMANY", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_GERMANY")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_GERMANY"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_GREECE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_GREECE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_GREECE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_GUATEMALA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_GUATEMALA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_GUATEMALA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_GUINEA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_GUINEA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_GUINEA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_HUNGARY", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_HUNGARY")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_HUNGARY"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ICELAND", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ICELAND")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ICELAND"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_INDIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_INDIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_INDIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_INDONESIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_INDONESIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_INDONESIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_INTERNATIONAL_RED_CROSS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_INTERNATIONAL_RED_CROSS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_INTERNATIONAL_RED_CROSS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_IRAQ", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_IRAQ")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_IRAQ"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_IRELAND", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_IRELAND")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_IRELAND"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ISLAMIC_REPUBLIC_OF_IRAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ISLAMIC_REPUBLIC_OF_IRAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ISLAMIC_REPUBLIC_OF_IRAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ISRAEL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ISRAEL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ISRAEL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ITALY", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ITALY")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ITALY"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_JAMAICA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_JAMAICA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_JAMAICA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_JAPAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_JAPAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_JAPAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_JORDAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_JORDAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_JORDAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_KAZAKHSTAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_KAZAKHSTAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_KAZAKHSTAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_KUWAIT", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_KUWAIT")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_KUWAIT"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_KYRGHYZ_REPUBLIC", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_KYRGHYZ_REPUBLIC")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_KYRGHYZ_REPUBLIC"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_LAO_PEOPLES_DEMOCRATIC_REPUBLIC", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_LAO_PEOPLES_DEMOCRATIC_REPUBLIC")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_LAO_PEOPLES_DEMOCRATIC_REPUBLIC"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_LATVIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_LATVIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_LATVIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_LEBANON", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_LEBANON")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_LEBANON"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_LIBERIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_LIBERIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_LIBERIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_LITHUANIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_LITHUANIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_LITHUANIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_LUXEMBOURG", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_LUXEMBOURG")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_LUXEMBOURG"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_MADAGASCAR", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_MADAGASCAR")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_MADAGASCAR"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_MALAYSIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_MALAYSIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_MALAYSIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_MALTA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_MALTA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_MALTA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_MEXICO", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_MEXICO")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_MEXICO"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_MOLDOVA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_MOLDOVA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_MOLDOVA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_MONTENEGRO", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_MONTENEGRO")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_MONTENEGRO"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_MOROCCO", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_MOROCCO")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_MOROCCO"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_MYANMAR", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_MYANMAR")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_MYANMAR"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_NATO", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_NATO")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_NATO"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_NETHERLANDS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_NETHERLANDS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_NETHERLANDS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_NEW_ZEALAND", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_NEW_ZEALAND")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_NEW_ZEALAND"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_NICARAGUA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_NICARAGUA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_NICARAGUA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_NIGERIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_NIGERIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_NIGERIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_NORWAY", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_NORWAY")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_NORWAY"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_PAKISTAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_PAKISTAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_PAKISTAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_PANAMA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_PANAMA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_PANAMA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_PARAGUAY", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_PARAGUAY")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_PARAGUAY"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_PERU", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_PERU")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_PERU"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_PHILIPPINES", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_PHILIPPINES")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_PHILIPPINES"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_POLAND", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_POLAND")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_POLAND"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_PORTUGAL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_PORTUGAL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_PORTUGAL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_REPUBLIC_OF_KOREA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_REPUBLIC_OF_KOREA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_REPUBLIC_OF_KOREA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ROMANIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ROMANIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ROMANIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_RUSSIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_RUSSIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_RUSSIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SAUDI_ARABIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SAUDI_ARABIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SAUDI_ARABIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SENEGAL", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SENEGAL")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SENEGAL"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SERBIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SERBIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SERBIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SINGAPORE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SINGAPORE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SINGAPORE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SLOVAKIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SLOVAKIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SLOVAKIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SLOVENIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SLOVENIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SLOVENIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SOUTH_AFRICA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SOUTH_AFRICA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SOUTH_AFRICA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SPAIN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SPAIN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SPAIN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SUDAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SUDAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SUDAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SWEDEN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SWEDEN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SWEDEN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SWITZERLAND", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SWITZERLAND")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SWITZERLAND"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_SYRIAN_ARAB_REPUBLIC", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_SYRIAN_ARAB_REPUBLIC")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_SYRIAN_ARAB_REPUBLIC"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_TAIWAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_TAIWAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_TAIWAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_TAJIKISTAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_TAJIKISTAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_TAJIKISTAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_THAILAND", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_THAILAND")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_THAILAND"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_THE_FORMER_YUGOSLAV_REPUBLIC_OF_MACEDONIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_THE_FORMER_YUGOSLAV_REPUBLIC_OF_MACEDONIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_THE_FORMER_YUGOSLAV_REPUBLIC_OF_MACEDONIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_TUNISIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_TUNISIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_TUNISIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_TURKEY", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_TURKEY")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_TURKEY"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_TURKMENISTAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_TURKMENISTAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_TURKMENISTAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_UGANDA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_UGANDA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_UGANDA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_UKRAINE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_UKRAINE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_UKRAINE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_UNITED_KINGDOM", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_UNITED_KINGDOM")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_UNITED_KINGDOM"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_UNITED_NATIONS", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_UNITED_NATIONS")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_UNITED_NATIONS"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_UNITED_REPUBLIC_OF_TANZANIA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_UNITED_REPUBLIC_OF_TANZANIA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_UNITED_REPUBLIC_OF_TANZANIA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_UNITED_STATES_OF_AMERICA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_UNITED_STATES_OF_AMERICA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_UNITED_STATES_OF_AMERICA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_URUGUAY", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_URUGUAY")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_URUGUAY"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_UZBEKISTAN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_UZBEKISTAN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_UZBEKISTAN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_VENEZUELA", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_VENEZUELA")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_VENEZUELA"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_VIETNAM", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_VIETNAM")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_VIETNAM"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_YEMEN", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_YEMEN")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_YEMEN"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_NATIONALITY_ZIMBABWE", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_ZIMBABWE")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, Mode5Mode5Nationality("NATIONALITY_ZIMBABWE"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewMode5Mode5NationalityFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewMode5Mode5NationalityFromString("NATIONALITY_INVALID")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

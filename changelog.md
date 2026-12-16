@@ -1,5 +1,17 @@
 # Changelog
 
+## [v5.6.0] - 2026-12-14
+### Added
+- **`Mode5Mode5Nationality`** — new enum covering the nationalities and alliances (such as NATO and the UN) reported in Mode 5 interrogation responses, with `NewMode5Mode5NationalityFromString()` and `Ptr()` helpers.
+- **`Mode5.Mode5Nationality`** — new optional field, with `GetMode5Nationality()` and `SetMode5Nationality()` accessors, that combines with the Mode 5 platform ID to give a unique asset ID for IFF/SIF.
+- **`TaskCreation.SuppressDelivery`** — new optional field, with `SetSuppressDelivery()`, that stores a task as `STATUS_SENT` without delivering it, for reporting a task the assignee already holds.
+
+### Changed
+- **`Objects.GetObject`** — HTTP 507 responses now return a typed `InsufficientStorageError`, and the documentation now explains how nodes pull objects and apply size limits.
+- **`Objects.UploadObject`** — requests now send a `Content-Type: application/octet-stream` header, and the documentation now explains the configurable object size limit (1 GiB to 100 GiB) and the HTTP 413 response.
+- **`NewClient`** — now panics if the `Server` option contains characters other than letters, digits, `-`, `.`, `_`, or `~`.
+- **OAuth token requests** — the token endpoint no longer receives the client's Bearer token.
+
 ## [v5.5.0] - 2026-11-09
 ### Added
 - **`CameraConfiguration`** — new type that reports a camera sensor's zoom state through an optional `ZoomPercentage` (0-100), with `GetZoomPercentage()` and `SetZoomPercentage()` accessors.
